@@ -1,35 +1,35 @@
 {
-  "updated": "2026-12-01 01:52 CET",
+  "updated": "2026-12-01 17:44 CET",
   "today": {
     "weekday": "tuesday",
-    "temp": 5,
-    "meta": "cloudy • Vind 6 m/s",
-    "symbol_code": "cloudy"
+    "temp": 6,
+    "meta": "lightrain • Vind 6 m/s",
+    "symbol_code": "lightrain"
   },
   "week": [
     {
       "weekday": "tue",
-      "night": 5,
+      "night": 6,
       "day": 6,
-      "symbol_code": "cloudy"
+      "symbol_code": "lightrain"
     },
     {
       "weekday": "wed",
       "night": 5,
       "day": 8,
-      "symbol_code": "heavyrain"
+      "symbol_code": "rain"
     },
     {
       "weekday": "thu",
-      "night": 4,
+      "night": 2,
       "day": 8,
       "symbol_code": "clearsky_day"
     },
     {
       "weekday": "fri",
-      "night": 4,
-      "day": 6,
-      "symbol_code": "partlycloudy_day"
+      "night": 3,
+      "day": 5,
+      "symbol_code": "cloudy"
     },
     {
       "weekday": "sat",
@@ -45,9 +45,9 @@
     },
     {
       "weekday": "mon",
-      "night": 1,
-      "day": 4,
-      "symbol_code": "partlycloudy_day"
+      "night": 4,
+      "day": 5,
+      "symbol_code": "cloudy"
     }
   ]
 }
