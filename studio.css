@@ -6,3 +6,39 @@
 @media(max-width:650px){.history-chapter{grid-template-columns:1fr;gap:2rem}.topbar nav{gap:.65rem 1.15rem}}
 .more-games{padding-top:0}.game-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.project-preview{padding:2.5rem;display:block;border:1px solid var(--line);min-height:320px}.project-preview h3{font-size:clamp(2rem,4vw,3.8rem);line-height:1.05;letter-spacing:-.04em;margin:1.5rem 0}.project-preview p{max-width:400px}.project-preview .project-action{display:block;text-align:left;margin-top:1.5rem}.armada-preview{background:#101b31}.armada-preview .tag,.armada-preview .project-action{color:#d5c48e}.candy-preview{background:#f9ddc9;color:#3a1838}.candy-preview .tag,.candy-preview .project-action{color:#7d235d}.candy-preview p{color:#684460}.project-preview:hover{border-color:var(--accent)}
 @media(max-width:650px){.game-preview-grid{grid-template-columns:1fr}.project-preview{padding:2rem}.more-games{padding-top:0}}
+
+.studio-hero {
+  min-height: 34rem;
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse at 86% 16%, #1e3b38, transparent 62%), var(--bg);
+}
+.studio-hero-copy { width: 100%; max-width: 1480px; margin-inline: auto; padding: 5rem 5%; }
+.studio-hero h1 { font-size: clamp(3.35rem, 11vw, 9.5rem); }
+.studio-hero .intro { max-width: 34rem; }
+.studio-game-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.studio-game-list a {
+  display: flex;
+  align-items: center;
+  min-height: 5.5rem;
+  border: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  font-weight: 650;
+}
+.studio-game-list a:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 650px) {
+  .studio-hero { min-height: auto; }
+  .studio-hero-copy { padding: 4rem 6%; }
+  .studio-hero .intro { font-size: 1.2rem; }
+  .studio-game-list { grid-template-columns: 1fr; }
+  .studio-game-list a { min-height: 3.75rem; }
+}
