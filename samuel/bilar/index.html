@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bilar | Samuel</title>
-  <meta name="description" content="Samuels bilsida.">
+  <title>Cars | Samuel</title>
+  <meta name="description" content="Samuel’s car page.">
   <link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
   <div class="page">
     <header class="hero">
-      <a class="back" href="/samuel/">Tillbaka</a>
-      <h1>Bilar</h1>
-      <p>Mina favoriter</p>
+      <a class="back" href="/samuel/">Back</a>
+      <h1>Cars</h1>
+      <p>My favourites</p>
     </header>
 
     <main class="gallery" id="supercar-gallery"></main>
@@ -52,18 +52,18 @@
 
         card.tabIndex = 0;
         card.setAttribute("role", "button");
-        card.setAttribute("aria-label", `Visa större bild för ${car.name}`);
+        card.setAttribute("aria-label", `View larger image of ${car.name}`);
         card.addEventListener("click", () => {
           lightboxImage.src = img.currentSrc || img.src;
           lightboxImage.alt = car.name;
           lightboxTitle.textContent = car.name;
           lightboxStats.innerHTML = `
-            <li><strong>År:</strong> <span>${car.stats?.year ?? "-"}</span></li>
-            <li><strong>Vikt:</strong> <span>${car.stats?.weight_kg ?? "-"} kg</span></li>
-            <li><strong>Motor:</strong> <span>${car.stats?.engine ?? "-"}</span></li>
-            <li><strong>Toppfart:</strong> <span>${car.stats?.top_speed_kmh ?? "-"} km/h</span></li>
+            <li><strong>Year:</strong> <span>${car.stats?.year ?? "-"}</span></li>
+            <li><strong>Weight:</strong> <span>${car.stats?.weight_kg ?? "-"} kg</span></li>
+            <li><strong>Engine:</strong> <span>${car.stats?.engine ?? "-"}</span></li>
+            <li><strong>Top speed:</strong> <span>${car.stats?.top_speed_kmh ?? "-"} km/h</span></li>
             <li><strong>0-100:</strong> <span>${car.stats?.zero_to_100_s ?? "-"} s</span></li>
-            <li><strong>Källa:</strong> <span>${car.source_url ? `<a href="${car.source_url}" target="_blank" rel="noopener noreferrer">Wikipedia</a>` : "-"}</span></li>
+            <li><strong>Source:</strong> <span>${car.source_url ? `<a href="${car.source_url}" target="_blank" rel="noopener noreferrer">Wikipedia</a>` : "-"}</span></li>
           `;
           lightbox.showModal();
         });
@@ -95,7 +95,7 @@
         renderCards(verifiedCars);
       } catch (err) {
         console.error(err);
-        gallery.innerHTML = `<p style="color:#dbe8ff;padding:0.8rem 0.4rem">Kunde inte ladda bilbiblioteket just nu. Testa att uppdatera sidan.</p>`;
+        gallery.innerHTML = `<p style="color:#dbe8ff;padding:0.8rem 0.4rem">The car library could not be loaded. Please refresh the page.</p>`;
       }
     }
 

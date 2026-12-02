@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Samuel | alard.se</title>
-  <meta name="description" content="Samuels sida med coola bilar.">
+  <meta name="description" content="Samuel’s page with cool cars.">
   <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
   <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div class="subpage-shell">
     <aside class="side-boxes">
-      <a class="side-box side-link" href="/"><span>Tillbaka</span></a>
-      <div class="side-box"><span>Min Youtube</span></div>
-      <a class="side-box side-link" href="/samuel/bilar/"><span>Bilar</span></a>
+      <a class="side-box side-link" href="/"><span>Back</span></a>
+      <div class="side-box"><span>My YouTube</span></div>
+      <a class="side-box side-link" href="/samuel/bilar/"><span>Cars</span></a>
     </aside>
 
     <main class="wrap">
       <div class="title-image-wrap">
-        <img src="/assets/sammycraft.png" alt="Samuels sida" class="title-image">
+        <img src="/assets/sammycraft.png" alt="Samuel’s page" class="title-image">
       </div>
       <p class="link-row">
-        <button class="fun-link" id="open-video" type="button">Min flickvän</button>
+        <button class="fun-link" id="open-video" type="button">My girlfriend</button>
       </p>
     </main>
   </div>
 
   <dialog id="video-modal" class="video-modal">
-    <button class="close-video" id="close-video" type="button">Stäng</button>
+    <button class="close-video" id="close-video" type="button">Close</button>
     <div class="video-wrap">
       <iframe
         id="rickroll-frame"
@@ -64,7 +64,7 @@
     });
   </script>
   <div class="mc-anim-layer" aria-hidden="true">
-    <div class="mc-chicken" id="mc-chicken" title="Minecraft-kyckling">
+    <div class="mc-chicken" id="mc-chicken" title="Minecraft chicken">
       <model-viewer
         src="/assets/minecraft_-_chicken.glb"
         orientation="0deg 0deg 0deg"
@@ -79,7 +79,7 @@
         interaction-prompt="none"
         shadow-intensity="0.8"
         exposure="1"
-        alt="Kyckling 3D modell">
+        alt="Chicken 3D model">
       </model-viewer>
     </div>
     <div class="mc-steve" id="mc-steve" title="Steve">
@@ -98,7 +98,7 @@
         interaction-prompt="none"
         shadow-intensity="0.8"
         exposure="1"
-        alt="Steve 3D modell">
+        alt="Steve 3D model">
       </model-viewer>
     </div>
   </div>
@@ -119,7 +119,7 @@
         interaction-prompt="none"
         shadow-intensity="0.8"
         exposure="1"
-        alt="Zombie på kyckling 3D modell">
+        alt="Zombie riding a chicken 3D model">
       </model-viewer>
     </span>
   </button>
@@ -138,7 +138,7 @@
       for (let i = 0; i < 10; i += 1) {
         const extra = document.createElement("div");
         extra.className = "mc-chicken mc-chicken-extra";
-        extra.title = `Kyckling ${i + 2}`;
+        extra.title = `Chicken ${i + 2}`;
         extra.innerHTML = `
           <model-viewer
             src="/assets/minecraft_-_chicken.glb"
@@ -154,7 +154,7 @@
             interaction-prompt="none"
             shadow-intensity="0.8"
             exposure="1"
-            alt="Kyckling 3D modell">
+            alt="Chicken 3D model">
           </model-viewer>
         `;
         layer.appendChild(extra);
