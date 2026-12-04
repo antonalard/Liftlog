@@ -800,4 +800,3 @@ select {
 }
 
 /* Discreet exit to the studio; no change to workout controls. */
-.person-banner .studio-app-home{display:inline-flex;align-items:center;min-height:44px;flex-shrink:0;margin-right:.35rem;color:var(--txt);text-decoration:underline;text-underline-offset:.2em}.person-banner .studio-app-home:focus-visible{outline:3px solid var(--txt);outline-offset:3px}

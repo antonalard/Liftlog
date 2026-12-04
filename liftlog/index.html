@@ -9,12 +9,23 @@
   <title>Träningsapp</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/studio-header.css">
 </head>
 <body>
+  <header class="studio-header">
+    <div class="studio-header-inner">
+      <a class="studio-home" href="/">Home</a>
+      <nav class="studio-main-nav" aria-label="Main navigation">
+        <a href="/#games">Games</a>
+        <a href="/about/">About us</a>
+        <a href="/history/">History</a>
+        <a href="/#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
   <main class="app">
     <section id="tab-start" class="tab-page is-active">
       <section class="person-banner">
-        <a class="studio-app-home" href="/">Home</a>
         <span>Aktiv person:</span>
         <strong id="active-person-name">Anton</strong>
       </section>
