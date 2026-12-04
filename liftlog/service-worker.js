@@ -1,8 +1,8 @@
-const CACHE_NAME = "workout-tracker-v5";
+const CACHE_NAME = "workout-tracker-v6";
 const ASSETS = [
   ".",
   "index.html",
-  "/studio-header.css",
+  "/studio-header.css?v=compact-1",
   "style.css",
   "app.js",
   "manifest.json",
