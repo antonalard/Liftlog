@@ -1,9 +1,14 @@
 {
-  "updated": "2026-12-03 17:42 CET",
+  "updated": "2026-12-04 10:02 CET",
   "community_day_title": "",
   "community_day_image": "",
   "community_day_link": "",
   "items": [
+    {
+      "title": "Pokémon GO Chingling Hatch Day (December 2026)",
+      "date": "Thu, 03 Dec 2026",
+      "link": "https://pokemongohub.net/post/event/pokemon-go-chingling-hatch-day-december-2026/"
+    },
     {
       "title": "Minior Showers: Geminids (December 2026)",
       "date": "Thu, 03 Dec 2026",
@@ -48,11 +53,6 @@
       "title": "Tropical Paradise Brings Pyukumuku and Super Max Mega Slowbro to Pokémon GO",
       "date": "Mon, 30 Nov 2026",
       "link": "https://pokemongohub.net/post/event/pokemon-go-tropical-paradise-2026/"
-    },
-    {
-      "title": "Clone Pokémon Return to Pokémon GO for Special Raid Day With Armored Mewtwo",
-      "date": "Mon, 30 Nov 2026",
-      "link": "https://pokemongohub.net/post/event/clone-special-raid-day-2026/"
     }
   ]
 }
