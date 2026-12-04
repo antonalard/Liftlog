@@ -1,0 +1,158 @@
+/* One static, shared header. Deliberately independent of each game's palette. */
+.studio-header {
+  --sh-bg: #101617;
+  --sh-ink: #f2eee5;
+  --sh-accent: #d9bd8c;
+  --sh-line: #45504e;
+  position: relative;
+  inset: auto;
+  z-index: 10;
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 1rem 5%;
+  color: var(--sh-ink);
+  background: var(--sh-bg);
+  border: 0;
+  border-bottom: 1px solid var(--sh-line);
+  font: 400 1rem/1.5 'Segoe UI', Arial, sans-serif;
+  text-align: left;
+  color-scheme: dark;
+}
+.studio-header *, .studio-header *::before, .studio-header *::after {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.studio-header .studio-header-inner {
+  display: grid;
+  gap: .5rem;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.studio-header .studio-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+.studio-header a {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: .5rem 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--sh-ink);
+  background: transparent;
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.studio-header .studio-home {
+  flex-shrink: 0;
+  color: var(--sh-accent);
+  font-size: 1rem;
+  font-weight: 750;
+}
+.studio-header .studio-page-title {
+  min-width: 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--sh-line);
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+.studio-header .studio-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  min-width: 0;
+}
+.studio-header .studio-main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .25rem 1.75rem;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: .9375rem;
+  order: 0;
+  flex-basis: auto;
+}
+.studio-header .studio-main-nav [aria-current="page"] {
+  color: var(--sh-accent);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.studio-header .studio-download {
+  padding: .6rem 1rem;
+  border: 1px solid #efb75a;
+  background: #efb75a;
+  color: #171813;
+  font-weight: 700;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.studio-header a:hover {
+  color: var(--sh-accent);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.studio-header .studio-download:hover { background: #ffce7e; color: #171813; }
+.studio-header a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.studio-header--compact { padding-block: .4rem; }
+.studio-local-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: .25rem 1.5rem;
+  margin: 0;
+  padding: .65rem 5%;
+  color: #eeeae0;
+  background: #191c18;
+  border-bottom: 1px solid #393b34;
+  font: .9375rem/1.5 'Segoe UI', Arial, sans-serif;
+}
+.studio-local-nav a, .studio-local-nav .local-nav-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: .35rem 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.studio-local-nav .local-nav-label { color: #aaa99f; font-size: .8125rem; }
+.studio-local-nav a:hover { color: #efb75a; }
+.studio-local-nav a:focus-visible { outline: 3px solid #efb75a; outline-offset: 3px; }
+@media (max-width: 650px) {
+  .studio-header { padding: .75rem 6%; }
+  .studio-header .studio-header-inner { gap: .5rem; }
+  .studio-header .studio-identity { gap: .75rem; }
+  .studio-header .studio-page-title { padding-left: .75rem; }
+  .studio-header .studio-main-nav { gap: .25rem 1.25rem; }
+  .studio-header .studio-toolbar { align-items: stretch; }
+  .studio-header .studio-download { width: 100%; }
+  .studio-header--compact { padding-block: .35rem; }
+  .studio-local-nav { padding-inline: 6%; gap: .25rem 1.1rem; }
+}
