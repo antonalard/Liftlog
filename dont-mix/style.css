@@ -14,3 +14,9 @@ main p { max-width: 34rem; }
 a:focus-visible { outline: 3px solid #ffc9f7; outline-offset: 4px; }
 .skip { position: absolute; z-index: 20; transform: translateY(-120%); background: #fff; color: #101015; padding: .5rem; }
 .skip:focus { transform: none; }
+
+.slime-tests { max-width: 65rem; margin-block-start: 2rem; }
+.slime-tests ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; list-style: none; padding: 0; }
+.slime-tests li { padding: .9rem 1rem; border: 1px solid #ffffff3d; border-radius: .7rem; background: #101015b3; }
+.slime-tests a { display: block; color: #e1faab; font-size: 1.05rem; text-decoration-thickness: .08em; text-underline-offset: .2em; }
+.slime-tests li p { margin: .4rem 0 0; }

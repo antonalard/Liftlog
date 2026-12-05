@@ -1,0 +1,166 @@
+const FIELD_WIDTH = 240;
+const FIELD_HEIGHT = Math.round(FIELD_WIDTH * WORLD.height / WORLD.width);
+const FIELD_SCALE = FIELD_WIDTH / WORLD.width;
+
+function splat(field, x, y, radius, strength, red, yellow) {
+  const left = Math.max(0, Math.ceil((x - radius) * FIELD_SCALE));
+  const right = Math.min(FIELD_WIDTH - 1, Math.floor((x + radius) * FIELD_SCALE));
+  const top = Math.max(0, Math.ceil((y - radius) * FIELD_SCALE));
+  const bottom = Math.min(FIELD_HEIGHT - 1, Math.floor((y + radius) * FIELD_SCALE));
+  const inverseRadiusSquared = 1 / (radius * radius);
+  for (let row = top; row <= bottom; row++) {
+    const dy = row / FIELD_SCALE - y;
+    for (let col = left; col <= right; col++) {
+      const dx = col / FIELD_SCALE - x;
+      const remaining = 1 - (dx * dx + dy * dy) * inverseRadiusSquared;
+      if (remaining <= 0) continue;
+      const i = (row * FIELD_WIDTH + col) * 4;
+      const mass = strength * remaining ** 3;
+      field[i] += mass;
+      field[i + 1] += mass * red;
+      field[i + 2] += mass * yellow;
+      field[i + 3] += strength * remaining ** 2;
+    }
+  }
+}
+
+function makeField(field, simulation) {
+  field.fill(0);
+  const { particles, links } = simulation;
+  for (const p of particles) splat(field, p.x, p.y, 4.65, 1, p.red, p.yellow);
+  for (const { i, j } of links.values()) {
+    const a = particles[i];
+    const b = particles[j];
+    const length = Math.hypot(b.x - a.x, b.y - a.y);
+    if (length <= 3.8) continue;
+    const radius = Math.max(0.65, 2.1 - (length - 4) * 0.28);
+    for (let distance = 1.5; distance < length - 0.6; distance += 1.35) {
+      const t = distance / length;
+      splat(field, a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, radius, 0.64,
+        a.red + (b.red - a.red) * t, a.yellow + (b.yellow - a.yellow) * t);
+    }
+  }
+}
+
+const SLIME_VERTEX = `#version 300 es
+  out vec2 uv;
+  void main() {
+    vec2 corner = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+    uv = vec2(corner.x, 1.0 - corner.y);
+    gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0);
+  }`;
+
+const SLIME_FRAGMENT = `#version 300 es
+  precision highp float;
+  uniform highp sampler2D field;
+  uniform vec2 worldSize;
+  in vec2 uv;
+  out vec4 pixel;
+
+  vec4 lookup(vec2 p) {
+    return texture(field, p / worldSize + 0.5 / vec2(textureSize(field, 0)));
+  }
+
+  vec3 substrate(vec2 p) {
+    float grain = sin(p.x * 2.41 + sin(p.y * 1.61)) * sin(p.y * 2.13 - p.x * 1.18);
+    float seams = smoothstep(0.475, 0.493, abs(fract((p.y + 0.45 * p.x) / 22.0) - 0.5));
+    float falloff = exp(-dot((p - vec2(37.0, 75.0)) / 106.0, (p - vec2(37.0, 75.0)) / 106.0));
+    return vec3(0.022, 0.031, 0.041) + (0.035 * falloff + 0.0035 * grain - 0.007 * seams);
+  }
+
+  float heightAt(vec2 p) {
+    return 2.75 * log(1.0 + lookup(p).a);
+  }
+
+  float boxLight(vec3 ray, vec3 center, vec2 extent) {
+    vec3 horizontal = normalize(cross(vec3(0, 1, 0), center));
+    vec3 vertical = cross(center, horizontal);
+    vec2 edge = abs(vec2(dot(ray, horizontal), dot(ray, vertical)));
+    vec2 lit = 1.0 - smoothstep(extent * 0.87, extent * 1.06, edge);
+    return lit.x * lit.y * smoothstep(0.4, 0.75, dot(ray, center));
+  }
+
+  void main() {
+    vec2 p = uv * worldSize;
+    vec4 raw = lookup(p);
+    float aa = max(fwidth(raw.r) * 0.74, 0.007);
+    float mask = smoothstep(0.28 - aa, 0.28 + aa, raw.r);
+    vec3 table = substrate(p);
+    float shadow = 1.0 - exp(-0.88 * lookup(p - vec2(0.95, 1.65)).r);
+    vec3 background = table * (1.0 - 0.52 * shadow);
+    if (mask <= 0.0) {
+      pixel = vec4(pow(max(background, vec3(0.0)), vec3(1.0 / 2.2)), 1.0);
+      return;
+    }
+
+    vec2 slope = 0.52 * vec2(heightAt(p + vec2(1.05, 0.0)) - heightAt(p - vec2(1.05, 0.0)),
+                             heightAt(p + vec2(0.0, 1.05)) - heightAt(p - vec2(0.0, 1.05)));
+    vec3 normal = normalize(vec3(-slope, 1.0));
+    vec3 ray = reflect(vec3(0.0, 0.0, -1.0), normal);
+    float fresnel = 0.032 + 0.968 * pow(1.0 - normal.z, 5.0);
+    float key = boxLight(ray, normalize(vec3(-0.48, -0.43, 0.76)), vec2(0.26, 0.13));
+    float fill = boxLight(ray, normalize(vec3(0.44, 0.29, 0.85)), vec2(0.06, 0.31));
+    vec3 reflected = fresnel * (vec3(0.12, 0.19, 0.29) + key * vec3(10.0, 9.5, 8.6)
+      + fill * vec3(2.6, 3.7, 5.8));
+
+    vec2 ry = max(raw.gb / max(raw.r, 0.001), vec2(0.0));
+    vec3 pigment = vec3(ry, max(0.0, 1.0 - ry.x - ry.y));
+    pigment /= max(dot(pigment, vec3(1.0)), 0.001);
+    // Three-band absorption tuned for an artist's red/yellow/blue palette.
+    vec3 absorption = pigment.r * vec3(0.08, 3.9, 3.2)
+                    + pigment.g * vec3(0.13, 0.15, 5.6)
+                    + pigment.b * vec3(4.5, 1.65, 0.12);
+    vec3 dye = exp(-absorption);
+    float thickness = 1.05 * log(1.0 + raw.a);
+    vec3 refracted = substrate(p - 3.4 * thickness * normal.xy)
+                   * exp(-(0.22 + absorption * 0.48) * thickness);
+    float diffuse = 0.65 + 0.35 * max(0.0, dot(normal, normalize(vec3(-0.3, -0.55, 0.78))));
+    vec3 scatter = dye * diffuse * (1.0 - exp(-thickness * 0.86)) * 0.84;
+    vec3 material = (refracted + scatter) * (1.0 - fresnel) + reflected;
+    pixel = vec4(pow(clamp(mix(background, material, mask), 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+  }`;
+
+function createLabRenderer(canvas) {
+  const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
+  if (!gl) throw new Error("WebGL 2 is unavailable.");
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, SLIME_VERTEX], [gl.FRAGMENT_SHADER, SLIME_FRAGMENT]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  gl.uniform2f(gl.getUniformLocation(program, "worldSize"), WORLD.width, WORLD.height);
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, FIELD_WIDTH, FIELD_HEIGHT);
+  const field = new Float32Array(FIELD_WIDTH * FIELD_HEIGHT * 4);
+
+  return function draw(simulation, quality) {
+    const dpr = devicePixelRatio || 1;
+    const isPhone12 = canvas.clientHeight > canvas.clientWidth
+      && Math.round(screen.width * dpr) === 1170 && Math.round(screen.height * dpr) === 2532;
+    const width = isPhone12 ? 1170 : canvas.clientWidth * dpr;
+    const height = isPhone12 ? 2532 : canvas.clientHeight * dpr;
+    const scale = Math.min(quality, 1440 / Math.max(1, width), 2800 / Math.max(1, height));
+    const targetWidth = Math.max(1, Math.round(width * scale));
+    const targetHeight = Math.max(1, Math.round(height * scale));
+    if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+    }
+    gl.viewport(0, 0, targetWidth, targetHeight);
+    makeField(field, simulation);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, FIELD_WIDTH, FIELD_HEIGHT, gl.RGBA, gl.FLOAT, field);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+}
