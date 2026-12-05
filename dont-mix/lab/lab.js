@@ -1,5 +1,8 @@
-const variant = new URLSearchParams(location.search).get("test");
+const search = new URLSearchParams(location.search);
+const variant = search.get("test");
 const testNumber = ["2", "3", "4"].includes(variant) ? variant : "4";
+const requestedStudio = search.get("studio");
+let studio = Object.hasOwn(STUDIOS, requestedStudio) ? STUDIOS[requestedStudio] : BASE_STUDIO;
 const simulation = new SlimeSimulation(MATERIALS[testNumber]);
 const canvas = document.querySelector("canvas");
 const metrics = document.querySelector("#metrics");
@@ -13,8 +16,33 @@ const descriptions = {
 };
 document.querySelector("h1").textContent = MATERIALS[testNumber].name;
 document.querySelector("#hint").textContent = descriptions[testNumber];
-document.title = `Test${testNumber} · ${MATERIALS[testNumber].name} | Don't Mix!`;
-document.querySelector(`a[href="?test=${testNumber}"]`).setAttribute("aria-current", "page");
+const testLinks = document.querySelectorAll("[data-test]");
+document.querySelector(`[data-test="${testNumber}"]`).setAttribute("aria-current", "page");
+
+function updateStudioLinks(studioId) {
+  const suffix = studioId ? `&studio=${studioId}` : "";
+  for (const link of testLinks) link.href = `?test=${link.dataset.test}${suffix}`;
+  const sceneName = studio.name ? ` · ${studio.name}` : "";
+  document.title = `Test${testNumber} · ${MATERIALS[testNumber].name}${sceneName} | Don't Mix!`;
+}
+
+if (studio !== BASE_STUDIO) {
+  document.body.classList.add("studio");
+  const selector = document.querySelector("#studio");
+  for (const [id, preset] of Object.entries(STUDIOS)) {
+    selector.add(new Option(preset.name, id));
+  }
+  selector.value = requestedStudio;
+  document.querySelector("#studio-control").hidden = false;
+  selector.addEventListener("change", () => {
+    studio = STUDIOS[selector.value];
+    updateStudioLinks(selector.value);
+    if (location.protocol !== "file:") {
+      history.replaceState(null, "", `?test=${testNumber}&studio=${selector.value}`);
+    }
+  });
+}
+updateStudioLinks(studio === BASE_STUDIO ? null : requestedStudio);
 
 function pointerPosition(event) {
   const bounds = canvas.getBoundingClientRect();
@@ -72,7 +100,7 @@ function start() {
       simulation.step();
       accumulator -= STEP;
     }
-    draw(simulation, Number(quality.value));
+    draw(simulation, Number(quality.value), studio);
     if (intervals.length && now >= reportAt) {
       const ordered = [...intervals].sort((a, b) => a - b);
       const fps = Math.round(1000 * intervals.length / intervals.reduce((a, b) => a + b, 0));

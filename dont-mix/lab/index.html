@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#11181f">
   <title>Don't Mix! | Slime tests</title>
-  <link rel="stylesheet" href="lab.css?v=1">
+  <link rel="stylesheet" href="lab.css?v=2">
   <script defer src="physics.js?v=1"></script>
-  <script defer src="render.js?v=1"></script>
-  <script defer src="lab.js?v=1"></script>
+  <script defer src="studios.js?v=2"></script>
+  <script defer src="render.js?v=2"></script>
+  <script defer src="lab.js?v=2"></script>
 </head>
 <body>
   <main>
@@ -16,9 +17,9 @@
     <header>
       <nav aria-label="Slime tests">
         <a href="../" aria-label="Back to Don't Mix!">Back</a>
-        <a href="?test=2">Test2</a>
-        <a href="?test=3">Test3</a>
-        <a href="?test=4">Test4</a>
+        <a href="?test=2" data-test="2">Test2</a>
+        <a href="?test=3" data-test="3">Test3</a>
+        <a href="?test=4" data-test="4">Test4</a>
       </nav>
       <div class="summary">
         <h1>Slime test</h1>
@@ -33,6 +34,9 @@
         </select>
       </div>
       <p class="hint" id="hint">Drag the slime to stretch and mix it.</p>
+      <label id="studio-control" hidden>Lighting
+        <select id="studio" aria-label="Lighting setup"></select>
+      </label>
     </header>
     <p id="error" role="status" hidden></p>
     <footer>

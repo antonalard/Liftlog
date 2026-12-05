@@ -54,6 +54,12 @@ const SLIME_FRAGMENT = `#version 300 es
   precision highp float;
   uniform highp sampler2D field;
   uniform vec2 worldSize;
+  uniform int surface;
+  uniform vec3 ambientLight;
+  uniform vec3 keyLight;
+  uniform vec3 fillLight;
+  uniform vec3 backlight;
+  uniform float shadowStrength;
   in vec2 uv;
   out vec4 pixel;
 
@@ -65,6 +71,28 @@ const SLIME_FRAGMENT = `#version 300 es
     float grain = sin(p.x * 2.41 + sin(p.y * 1.61)) * sin(p.y * 2.13 - p.x * 1.18);
     float seams = smoothstep(0.475, 0.493, abs(fract((p.y + 0.45 * p.x) / 22.0) - 0.5));
     float falloff = exp(-dot((p - vec2(37.0, 75.0)) / 106.0, (p - vec2(37.0, 75.0)) / 106.0));
+    if (surface == 1) {
+      return vec3(0.47 + 0.17 * falloff + 0.009 * grain);
+    }
+    if (surface == 2) {
+      float fibers = sin(p.y * 3.25 + 0.6 * sin(p.x * 2.45));
+      return vec3(0.010, 0.012, 0.016) + 0.018 * falloff + 0.002 * fibers;
+    }
+    if (surface == 3) {
+      vec2 offset = (p - vec2(50.0, 109.0)) / vec2(48.0, 100.0);
+      float illumination = exp(-dot(offset, offset) * 1.85);
+      return vec3(0.14, 0.21, 0.26) + illumination * vec3(0.36, 0.42, 0.44) + 0.004 * grain;
+    }
+    if (surface == 4) {
+      float fiber = p.x + 1.25 * sin(p.y * 0.092) + 0.6 * sin(p.y * 0.21 + p.x * 0.15);
+      float bands = sin(fiber * 1.10) * 0.54 + sin(fiber * 2.41) * 0.29 + sin(fiber * 0.38) * 0.17;
+      return vec3(0.19, 0.081, 0.032) + (0.045 * bands + 0.060 * falloff) * vec3(1.0, 0.66, 0.40);
+    }
+    if (surface == 5) {
+      vec2 cell = fract(p / 10.0);
+      vec2 grid = smoothstep(vec2(0.476), vec2(0.493), abs(cell - 0.5));
+      return vec3(0.27 + 0.13 * falloff - 0.11 * max(grid.x, grid.y));
+    }
     return vec3(0.022, 0.031, 0.041) + (0.035 * falloff + 0.0035 * grain - 0.007 * seams);
   }
 
@@ -87,7 +115,7 @@ const SLIME_FRAGMENT = `#version 300 es
     float mask = smoothstep(0.28 - aa, 0.28 + aa, raw.r);
     vec3 table = substrate(p);
     float shadow = 1.0 - exp(-0.88 * lookup(p - vec2(0.95, 1.65)).r);
-    vec3 background = table * (1.0 - 0.52 * shadow);
+    vec3 background = table * (1.0 - shadowStrength * shadow);
     if (mask <= 0.0) {
       pixel = vec4(pow(max(background, vec3(0.0)), vec3(1.0 / 2.2)), 1.0);
       return;
@@ -100,8 +128,7 @@ const SLIME_FRAGMENT = `#version 300 es
     float fresnel = 0.032 + 0.968 * pow(1.0 - normal.z, 5.0);
     float key = boxLight(ray, normalize(vec3(-0.48, -0.43, 0.76)), vec2(0.26, 0.13));
     float fill = boxLight(ray, normalize(vec3(0.44, 0.29, 0.85)), vec2(0.06, 0.31));
-    vec3 reflected = fresnel * (vec3(0.12, 0.19, 0.29) + key * vec3(10.0, 9.5, 8.6)
-      + fill * vec3(2.6, 3.7, 5.8));
+    vec3 reflected = fresnel * (ambientLight + key * keyLight + fill * fillLight);
 
     vec2 ry = max(raw.gb / max(raw.r, 0.001), vec2(0.0));
     vec3 pigment = vec3(ry, max(0.0, 1.0 - ry.x - ry.y));
@@ -112,15 +139,15 @@ const SLIME_FRAGMENT = `#version 300 es
                     + pigment.b * vec3(4.5, 1.65, 0.12);
     vec3 dye = exp(-absorption);
     float thickness = 1.05 * log(1.0 + raw.a);
-    vec3 refracted = substrate(p - 3.4 * thickness * normal.xy)
-                   * exp(-(0.22 + absorption * 0.48) * thickness);
+    vec3 transmitted = substrate(p - 3.4 * thickness * normal.xy) * exp(-(0.22 + absorption * 0.48) * thickness);
+    vec3 throughLight = backlight * exp(-(0.40 + absorption * 0.8) * thickness);
     float diffuse = 0.65 + 0.35 * max(0.0, dot(normal, normalize(vec3(-0.3, -0.55, 0.78))));
     vec3 scatter = dye * diffuse * (1.0 - exp(-thickness * 0.86)) * 0.84;
-    vec3 material = (refracted + scatter) * (1.0 - fresnel) + reflected;
+    vec3 material = (transmitted + throughLight + scatter) * (1.0 - fresnel) + reflected;
     pixel = vec4(pow(clamp(mix(background, material, mask), 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
   }`;
 
-function createLabRenderer(canvas) {
+function createLabRenderer(canvas, studio = BASE_STUDIO) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
   if (!gl) throw new Error("WebGL 2 is unavailable.");
   const program = gl.createProgram();
@@ -136,6 +163,15 @@ function createLabRenderer(canvas) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   gl.uniform2f(gl.getUniformLocation(program, "worldSize"), WORLD.width, WORLD.height);
+  const lightingUniforms = {
+    surface: gl.getUniformLocation(program, "surface"),
+    ambient: gl.getUniformLocation(program, "ambientLight"),
+    key: gl.getUniformLocation(program, "keyLight"),
+    fill: gl.getUniformLocation(program, "fillLight"),
+    backlight: gl.getUniformLocation(program, "backlight"),
+    shadow: gl.getUniformLocation(program, "shadowStrength")
+  };
+  let activeStudio;
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -145,7 +181,16 @@ function createLabRenderer(canvas) {
   gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, FIELD_WIDTH, FIELD_HEIGHT);
   const field = new Float32Array(FIELD_WIDTH * FIELD_HEIGHT * 4);
 
-  return function draw(simulation, quality) {
+  return function draw(simulation, quality, selectedStudio = studio) {
+    if (activeStudio !== selectedStudio) {
+      activeStudio = selectedStudio;
+      gl.uniform1i(lightingUniforms.surface, selectedStudio.surface);
+      gl.uniform3fv(lightingUniforms.ambient, selectedStudio.ambient);
+      gl.uniform3fv(lightingUniforms.key, selectedStudio.key);
+      gl.uniform3fv(lightingUniforms.fill, selectedStudio.fill);
+      gl.uniform3fv(lightingUniforms.backlight, selectedStudio.backlight);
+      gl.uniform1f(lightingUniforms.shadow, selectedStudio.shadow);
+    }
     const dpr = devicePixelRatio || 1;
     const isPhone12 = canvas.clientHeight > canvas.clientWidth
       && Math.round(screen.width * dpr) === 1170 && Math.round(screen.height * dpr) === 2532;

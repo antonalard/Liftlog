@@ -31,6 +31,9 @@ nav a[aria-current] { background: #365270; border-color: #9dc9f4; }
 .blue { background: #365dff; }
 output, .hint { font-size: .75rem; color: #e2ebf5; font-variant-numeric: tabular-nums; }
 .hint { margin: .25rem 0 0; }
+#studio-control:not([hidden]) { display: flex; align-items: center; gap: .6rem; width: fit-content; margin-block-start: .35rem; padding-left: .5rem; border-radius: .6rem; background: #14202de8; font-size: .84rem; }
+.studio header { padding: .5rem; border-radius: .8rem; background: #101820e6; }
+.studio footer .hint { display: inline-block; padding: .2rem .55rem; border-radius: .35rem; background: #101820e6; }
 #error { position: absolute; inset: 40% 1rem auto; padding: 1rem; background: #162434; border: 1px solid #789; border-radius: .65rem; }
 @media (orientation: landscape) and (max-height: 520px) {
   main { width: min(100vw, 22rem); }
