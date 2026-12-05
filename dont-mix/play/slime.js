@@ -258,7 +258,7 @@ function frame(now) {
   if (now - lastReport >= 500 && intervals.length) {
     const sorted = [...intervals].sort((first, second) => first - second);
     const mean = intervals.reduce((sum, value) => sum + value, 0) / intervals.length;
-    meter.value = `${Math.round(1000 / mean)} FPS · p95 ${sorted[Math.ceil(sorted.length * 0.95) - 1].toFixed(1)} ms`;
+    meter.value = `${canvas.width}×${canvas.height} · ${Math.round(1000 / mean)} FPS · p95 ${sorted[Math.ceil(sorted.length * 0.95) - 1].toFixed(1)} ms`;
     lastReport = now;
   }
   const duration = Math.min(2, elapsed / (1000 / 60));

@@ -93,8 +93,13 @@ function createSlimeRenderer(canvas, width, height) {
 
   function resize() {
     const scale = window.devicePixelRatio || 1;
-    const targetWidth = Math.max(1, Math.min(1200, Math.round(display.clientWidth * scale)));
-    const targetHeight = Math.max(1, Math.min(2600, Math.round(display.clientHeight * scale)));
+    const portrait = display.clientHeight > display.clientWidth;
+    const nativeWidth = Math.round(window.screen.width * scale);
+    const nativeHeight = Math.round(window.screen.height * scale);
+    // Safari toolbars can shrink the viewport without changing the panel resolution.
+    const fullResolution = portrait && nativeWidth === 1170 && nativeHeight === 2532;
+    const targetWidth = fullResolution ? nativeWidth : Math.max(1, Math.min(1200, Math.round(display.clientWidth * scale)));
+    const targetHeight = fullResolution ? nativeHeight : Math.max(1, Math.min(2600, Math.round(display.clientHeight * scale)));
     if (display.width !== targetWidth || display.height !== targetHeight) {
       display.width = targetWidth;
       display.height = targetHeight;
