@@ -2,12 +2,12 @@ const width = 112;
 const height = 200;
 const radius = 5.2;
 const renderScale = 3;
-const canvas = document.querySelector("canvas");
-const context = canvas.getContext("2d", { alpha: false });
-canvas.width = width * renderScale;
-canvas.height = height * renderScale;
-const pixels = context.createImageData(canvas.width, canvas.height);
-const backdrop = new Uint8ClampedArray(pixels.data.length);
+const originalCanvas = document.querySelector("canvas");
+const renderer = createSlimeRenderer(originalCanvas, width, height);
+const canvas = renderer?.canvas ?? originalCanvas;
+const context = renderer ? null : canvas.getContext("2d", { alpha: false });
+const pixels = context?.createImageData(width * renderScale, height * renderScale);
+const backdrop = pixels && new Uint8ClampedArray(pixels.data.length);
 const density = new Float32Array(width * height);
 const pigment = new Float32Array(density.length);
 const surface = new Float32Array(density.length);
@@ -17,7 +17,11 @@ const bonds = [];
 const intervals = [];
 const meter = document.querySelector("output");
 
-for (let row = 0; row < pixels.height; row++) {
+if (pixels) {
+  canvas.width = pixels.width;
+  canvas.height = pixels.height;
+}
+for (let row = 0; row < (pixels?.height ?? 0); row++) {
   for (let column = 0; column < pixels.width; column++) {
     const x = column / renderScale;
     const y = row / renderScale;
@@ -198,6 +202,10 @@ function render() {
       const neighbors = density[index - 1] + density[index + 1] + density[above] + density[below];
       surface[index] = (corners + 2 * neighbors + 4 * density[index]) / 16;
     }
+  }
+  if (renderer) {
+    renderer.draw(density, pigment, surface);
+    return;
   }
   const data = pixels.data;
   data.set(backdrop);
