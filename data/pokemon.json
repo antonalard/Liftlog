@@ -1,9 +1,14 @@
 {
-  "updated": "2026-12-05 10:17 CET",
+  "updated": "2026-12-05 19:13 CET",
   "community_day_title": "",
   "community_day_image": "",
   "community_day_link": "",
   "items": [
+    {
+      "title": "Pokémon GO December 2026 Events",
+      "date": "Sat, 05 Dec 2026",
+      "link": "https://pokemongohub.net/post/event/pokemon-go-december-2026-events/"
+    },
     {
       "title": "Gigantamax Inteleon Max Battle Day",
       "date": "Fri, 04 Dec 2026",
@@ -48,11 +53,6 @@
       "title": "GO Battle League: Daydream Destinations",
       "date": "Tue, 01 Dec 2026",
       "link": "https://pokemongohub.net/post/guide/gbl-daydream-destinations-update/"
-    },
-    {
-      "title": "Pikachu’s Indonesia Journey: 2026",
-      "date": "Tue, 01 Dec 2026",
-      "link": "https://pokemongohub.net/post/event/pikachus-indonesia-journey-2026/"
     }
   ]
 }
