@@ -3,12 +3,15 @@ const height = 200;
 const radius = 5.2;
 const renderScale = 3;
 const originalCanvas = document.querySelector("canvas");
-const renderer = createSlimeRenderer(originalCanvas, width, height);
+const renderer = createSlimeRenderer(originalCanvas, width, height, 2);
+const fieldScale = renderer ? 2 : 1;
+const fieldWidth = width * fieldScale;
+const fieldHeight = height * fieldScale;
 const canvas = renderer?.canvas ?? originalCanvas;
 const context = renderer ? null : canvas.getContext("2d", { alpha: false });
 const pixels = context?.createImageData(width * renderScale, height * renderScale);
 const backdrop = pixels && new Uint8ClampedArray(pixels.data.length);
-const density = new Float32Array(width * height);
+const density = new Float32Array(fieldWidth * fieldHeight);
 const pigment = new Float32Array(density.length);
 const surface = new Float32Array(density.length);
 const fingers = new Map();
@@ -154,11 +157,16 @@ function simulate(step) {
 }
 
 function deposit(x, y, color, size, strength) {
-  for (let row = Math.max(1, Math.ceil(y - size)); row <= Math.min(height - 2, Math.floor(y + size)); row++) {
-    for (let column = Math.max(1, Math.ceil(x - size)); column <= Math.min(width - 2, Math.floor(x + size)); column++) {
+  x *= fieldScale;
+  y *= fieldScale;
+  size *= fieldScale;
+  const firstColumn = Math.max(1, Math.ceil(x - size));
+  const lastColumn = Math.min(fieldWidth - 2, Math.floor(x + size));
+  for (let row = Math.max(1, Math.ceil(y - size)); row <= Math.min(fieldHeight - 2, Math.floor(y + size)); row++) {
+    for (let column = firstColumn; column <= lastColumn; column++) {
       const weight = 1 - ((column - x) ** 2 + (row - y) ** 2) / (size * size);
       if (weight <= 0) continue;
-      const index = row * width + column;
+      const index = row * fieldWidth + column;
       const amount = weight * weight * strength;
       density[index] += amount;
       pigment[index] += amount * color;
@@ -193,13 +201,16 @@ function render() {
         particle.color + (other.color - particle.color) * ratio, size, 0.62);
     }
   }
-  for (let row = 1; row < height - 1; row++) {
-    for (let column = 1; column < width - 1; column++) {
-      const index = row * width + column;
-      const above = index - width;
-      const below = index + width;
-      const corners = density[above - 1] + density[above + 1] + density[below - 1] + density[below + 1];
-      const neighbors = density[index - 1] + density[index + 1] + density[above] + density[below];
+  const smoothingStep = renderer ? 3 : 1;
+  for (let row = smoothingStep; row < fieldHeight - smoothingStep; row++) {
+    for (let column = smoothingStep; column < fieldWidth - smoothingStep; column++) {
+      const index = row * fieldWidth + column;
+      const above = index - fieldWidth * smoothingStep;
+      const below = index + fieldWidth * smoothingStep;
+      const corners = density[above - smoothingStep] + density[above + smoothingStep]
+        + density[below - smoothingStep] + density[below + smoothingStep];
+      const neighbors = density[index - smoothingStep] + density[index + smoothingStep]
+        + density[above] + density[below];
       surface[index] = (corners + 2 * neighbors + 4 * density[index]) / 16;
     }
   }
