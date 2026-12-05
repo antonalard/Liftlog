@@ -1,7 +1,7 @@
 const width = 112;
 const height = 200;
 const radius = 5.2;
-const renderScale = 2;
+const renderScale = 3;
 const canvas = document.querySelector("canvas");
 const context = canvas.getContext("2d", { alpha: false });
 canvas.width = width * renderScale;
@@ -21,7 +21,9 @@ for (let row = 0; row < pixels.height; row++) {
   for (let column = 0; column < pixels.width; column++) {
     const x = column / renderScale;
     const y = row / renderScale;
-    const shade = 31 + Math.max(0, 10 - Math.hypot(x - 48, y - 80) * 0.13);
+    const grain = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    const shade = 31 + Math.max(0, 13 - Math.hypot(x - 48, y - 80) * 0.16)
+      + (grain - Math.floor(grain) - 0.5) * 9;
     const pixel = (row * pixels.width + column) * 4;
     backdrop[pixel] = shade;
     backdrop[pixel + 1] = shade;
@@ -210,14 +212,24 @@ function render() {
       const color = sample(pigment, x, y) / Math.max(raw, 0.001);
       const dx = (sample(surface, x + 1, y) - sample(surface, x - 1, y)) * 1.4;
       const dy = (sample(surface, x, y + 1) - sample(surface, x, y - 1)) * 1.4;
-      const normal = Math.sqrt(1 + dx * dx + dy * dy);
-      const light = (0.75 + dx * 0.37 + dy * 0.55) / normal;
-      const gloss = 178 * Math.max(0, (0.92 + dx * 0.23 + dy * 0.32) / normal) ** 24;
-      const alpha = Math.min(0.93, (field - 0.24) * 2.9);
-      const shade = 0.55 + 0.55 * light;
-      data[pixel] += alpha * ((24 + color * 235) * shade + gloss - data[pixel]);
-      data[pixel + 1] += alpha * ((234 - color * 185) * shade + gloss - data[pixel + 1]);
-      data[pixel + 2] += alpha * ((176 + color * 8) * shade + gloss - data[pixel + 2]);
+      const inverseNormal = 1 / Math.sqrt(1 + dx * dx + dy * dy);
+      const light = Math.max(0, (0.75 + dx * 0.37 + dy * 0.55) * inverseNormal);
+      const reflection = Math.max(0, (0.91 + dx * 0.16 + dy * 0.38) * inverseNormal);
+      const softbox = 175 * reflection ** 48 + 28 * reflection ** 9;
+      const rim = 72 * (1 - inverseNormal) ** 2;
+      const coverage = Math.min(1, (field - 0.24) * 5);
+      const absorption = Math.min(0.91, field * 0.66);
+      const refractedColumn = Math.max(0, Math.min(pixels.width - 1, Math.round(column - dx * 3 * renderScale)));
+      const refractedRow = Math.max(0, Math.min(pixels.height - 1, Math.round(row - dy * 3 * renderScale)));
+      const transmission = (refractedRow * pixels.width + refractedColumn) * 4;
+      const shade = 0.39 + 0.68 * light;
+      const reflectionLight = softbox + rim;
+      const red = backdrop[transmission] * (1 - absorption) + (24 + color * 205) * shade * absorption;
+      const green = backdrop[transmission + 1] * (1 - absorption) + (212 - color * 162) * shade * absorption;
+      const blue = backdrop[transmission + 2] * (1 - absorption) + (156 + color * 14) * shade * absorption;
+      data[pixel] += coverage * (red + reflectionLight - data[pixel]);
+      data[pixel + 1] += coverage * (green + reflectionLight - data[pixel + 1]);
+      data[pixel + 2] += coverage * (blue + reflectionLight - data[pixel + 2]);
     }
   }
   context.putImageData(pixels, 0, 0);
