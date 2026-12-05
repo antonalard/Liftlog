@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Don't Mix! | Play demo</title>
+<meta name="theme-color" content="#101015">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; overscroll-behavior: none; background: #101015; color: #eee; font: 14px system-ui, sans-serif }
+  main { position: relative; width: min(100vw, 56.25dvh); height: 100dvh; overflow: hidden; background: #22222d }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; user-select: none }
+  header { position: absolute; inset: max(14px, env(safe-area-inset-top)) 14px auto; display: flex; justify-content: space-between; align-items: center; pointer-events: none }
+  output { font-variant-numeric: tabular-nums }
+  button { pointer-events: auto; border: 1px solid #ffffff44; color: inherit; background: #181820; border-radius: 20px; padding: 8px 13px; font: inherit }
+</style>
+<main>
+  <canvas aria-label="Pull and press the two blobs with your fingers"></canvas>
+  <header><a href="../" style="color:inherit;pointer-events:auto">Back</a><span>0.3 · <output aria-label="Frame rate and p95 frame interval"></output></span><button type="button">Reset</button></header>
+</main>
+<script src="slime.js?v=0.3" defer></script>
+</html>
