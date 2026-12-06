@@ -1,31 +1,28 @@
-const FIELD_WIDTH = 240;
-const FIELD_HEIGHT = Math.round(FIELD_WIDTH * WORLD.height / WORLD.width);
-const FIELD_SCALE = FIELD_WIDTH / WORLD.width;
-
 function splat(field, x, y, radius, strength, red, yellow) {
-  const left = Math.max(0, Math.ceil((x - radius) * FIELD_SCALE));
-  const right = Math.min(FIELD_WIDTH - 1, Math.floor((x + radius) * FIELD_SCALE));
-  const top = Math.max(0, Math.ceil((y - radius) * FIELD_SCALE));
-  const bottom = Math.min(FIELD_HEIGHT - 1, Math.floor((y + radius) * FIELD_SCALE));
+  const { width, height, scale, cells } = field;
+  const left = Math.max(0, Math.ceil((x - radius) * scale));
+  const right = Math.min(width - 1, Math.floor((x + radius) * scale));
+  const top = Math.max(0, Math.ceil((y - radius) * scale));
+  const bottom = Math.min(height - 1, Math.floor((y + radius) * scale));
   const inverseRadiusSquared = 1 / (radius * radius);
   for (let row = top; row <= bottom; row++) {
-    const dy = row / FIELD_SCALE - y;
+    const dy = row / scale - y;
     for (let col = left; col <= right; col++) {
-      const dx = col / FIELD_SCALE - x;
+      const dx = col / scale - x;
       const remaining = 1 - (dx * dx + dy * dy) * inverseRadiusSquared;
       if (remaining <= 0) continue;
-      const i = (row * FIELD_WIDTH + col) * 4;
+      const i = (row * width + col) * 4;
       const mass = strength * remaining ** 3;
-      field[i] += mass;
-      field[i + 1] += mass * red;
-      field[i + 2] += mass * yellow;
-      field[i + 3] += strength * remaining ** 2;
+      cells[i] += mass;
+      cells[i + 1] += mass * red;
+      cells[i + 2] += mass * yellow;
+      cells[i + 3] += strength * remaining ** 2;
     }
   }
 }
 
 function makeField(field, simulation) {
-  field.fill(0);
+  field.cells.fill(0);
   const { particles, links } = simulation;
   for (const p of particles) splat(field, p.x, p.y, 4.65, 1, p.red, p.yellow);
   for (const { i, j } of links.values()) {
@@ -68,6 +65,7 @@ const SLIME_FRAGMENT = `#version 300 es
   }
 
   vec3 substrate(vec2 p) {
+    p -= (worldSize - vec2(100.0, 216.0)) * 0.5;
     float grain = sin(p.x * 2.41 + sin(p.y * 1.61)) * sin(p.y * 2.13 - p.x * 1.18);
     float seams = smoothstep(0.475, 0.493, abs(fract((p.y + 0.45 * p.x) / 22.0) - 0.5));
     float falloff = exp(-dot((p - vec2(37.0, 75.0)) / 106.0, (p - vec2(37.0, 75.0)) / 106.0));
@@ -162,7 +160,7 @@ function createLabRenderer(canvas, studio = BASE_STUDIO) {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  gl.uniform2f(gl.getUniformLocation(program, "worldSize"), WORLD.width, WORLD.height);
+  const worldUniform = gl.getUniformLocation(program, "worldSize");
   const lightingUniforms = {
     surface: gl.getUniformLocation(program, "surface"),
     ambient: gl.getUniformLocation(program, "ambientLight"),
@@ -178,10 +176,20 @@ function createLabRenderer(canvas, studio = BASE_STUDIO) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, FIELD_WIDTH, FIELD_HEIGHT);
-  const field = new Float32Array(FIELD_WIDTH * FIELD_HEIGHT * 4);
+  let field;
+  let activeWorld;
 
   return function draw(simulation, quality, selectedStudio = studio) {
+    const { world } = simulation;
+    if (activeWorld !== world) {
+      activeWorld = world;
+      const scale = Math.min(2.4, Math.sqrt(256000 / (world.width * world.height)));
+      const width = Math.ceil(world.width * scale);
+      const height = Math.ceil(world.height * scale);
+      field = { width, height, scale, cells: new Float32Array(width * height * 4) };
+      gl.uniform2f(worldUniform, world.width, world.height);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, width, height, 0, gl.RGBA, gl.FLOAT, null);
+    }
     if (activeStudio !== selectedStudio) {
       activeStudio = selectedStudio;
       gl.uniform1i(lightingUniforms.surface, selectedStudio.surface);
@@ -192,11 +200,10 @@ function createLabRenderer(canvas, studio = BASE_STUDIO) {
       gl.uniform1f(lightingUniforms.shadow, selectedStudio.shadow);
     }
     const dpr = devicePixelRatio || 1;
-    const isPhone12 = canvas.clientHeight > canvas.clientWidth
-      && Math.round(screen.width * dpr) === 1170 && Math.round(screen.height * dpr) === 2532;
-    const width = isPhone12 ? 1170 : canvas.clientWidth * dpr;
-    const height = isPhone12 ? 2532 : canvas.clientHeight * dpr;
-    const scale = Math.min(quality, 1440 / Math.max(1, width), 2800 / Math.max(1, height));
+    const width = canvas.clientWidth * dpr;
+    const height = canvas.clientHeight * dpr;
+    const scale = Math.min(quality, Math.sqrt(3200000 / Math.max(1, width * height)),
+      4096 / Math.max(1, width, height));
     const targetWidth = Math.max(1, Math.round(width * scale));
     const targetHeight = Math.max(1, Math.round(height * scale));
     if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
@@ -205,7 +212,7 @@ function createLabRenderer(canvas, studio = BASE_STUDIO) {
     }
     gl.viewport(0, 0, targetWidth, targetHeight);
     makeField(field, simulation);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, FIELD_WIDTH, FIELD_HEIGHT, gl.RGBA, gl.FLOAT, field);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, field.width, field.height, gl.RGBA, gl.FLOAT, field.cells);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 }

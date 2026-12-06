@@ -1,54 +1,104 @@
-const search = new URLSearchParams(location.search);
-const variant = search.get("test");
-const testNumber = ["2", "3", "4"].includes(variant) ? variant : "4";
-const requestedStudio = search.get("studio");
-let studio = Object.hasOwn(STUDIOS, requestedStudio) ? STUDIOS[requestedStudio] : BASE_STUDIO;
-const simulation = new SlimeSimulation(MATERIALS[testNumber]);
+let testNumber = "4";
+let studio = BASE_STUDIO;
 const canvas = document.querySelector("canvas");
+const simulation = new SlimeSimulation(MATERIALS[testFromUrl()], viewportWorld());
 const metrics = document.querySelector("#metrics");
 const quality = document.querySelector("#quality");
 const notice = document.querySelector("#notice");
 const error = document.querySelector("#error");
+const settingsToggle = document.querySelector("#settings-toggle");
+const settingsPanel = document.querySelector("#settings-panel");
 const descriptions = {
   2: "Pull a drop and release it to see how quickly it springs back.",
   3: "Push two drops together and watch the colors flow and mix.",
   4: "Pull slowly, then quickly. Watch for threads that stretch and break."
 };
-document.querySelector("h1").textContent = MATERIALS[testNumber].name;
-document.querySelector("#hint").textContent = descriptions[testNumber];
 const testLinks = document.querySelectorAll("[data-test]");
-document.querySelector(`[data-test="${testNumber}"]`).setAttribute("aria-current", "page");
-
-function updateStudioLinks(studioId) {
-  const suffix = studioId ? `&studio=${studioId}` : "";
-  for (const link of testLinks) link.href = `?test=${link.dataset.test}${suffix}`;
-  const sceneName = studio.name ? ` · ${studio.name}` : "";
-  document.title = `Test${testNumber} · ${MATERIALS[testNumber].name}${sceneName} | Don't Mix!`;
+const studioSelector = document.querySelector("#studio");
+for (const [id, preset] of Object.entries(STUDIOS)) {
+  studioSelector.add(new Option(preset.name, id));
 }
 
-if (studio !== BASE_STUDIO) {
-  document.body.classList.add("studio");
-  const selector = document.querySelector("#studio");
-  for (const [id, preset] of Object.entries(STUDIOS)) {
-    selector.add(new Option(preset.name, id));
+function testFromUrl() {
+  const variant = new URLSearchParams(location.search).get("test");
+  return Object.hasOwn(MATERIALS, variant) ? variant : "4";
+}
+
+function testUrl(test, lighting) {
+  const query = new URLSearchParams({ test });
+  if (lighting) query.set("studio", lighting);
+  return `?${query}`;
+}
+
+function selectTest(test, lighting) {
+  testNumber = test;
+  simulation.setMaterial(MATERIALS[test]);
+  studioSelector.value = Object.hasOwn(STUDIOS, lighting) ? lighting : "";
+  studio = STUDIOS[studioSelector.value] ?? BASE_STUDIO;
+  document.querySelector("h1").textContent = MATERIALS[test].name;
+  document.querySelector("#hint").textContent = descriptions[test];
+  for (const link of testLinks) {
+    link.href = testUrl(link.dataset.test, studioSelector.value);
+    if (link.dataset.test === test) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   }
-  selector.value = requestedStudio;
-  document.querySelector("#studio-control").hidden = false;
-  selector.addEventListener("change", () => {
-    studio = STUDIOS[selector.value];
-    updateStudioLinks(selector.value);
-    if (location.protocol !== "file:") {
-      history.replaceState(null, "", `?test=${testNumber}&studio=${selector.value}`);
-    }
+  const sceneName = studio.name ? ` · ${studio.name}` : "";
+  document.title = `Test${test} · ${MATERIALS[test].name}${sceneName} | Don't Mix!`;
+}
+
+function readUrl() {
+  selectTest(testFromUrl(), new URLSearchParams(location.search).get("studio"));
+}
+
+for (const link of testLinks) {
+  link.addEventListener("click", event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.dataset.test === testNumber) return;
+    selectTest(link.dataset.test, studioSelector.value);
+    if (location.protocol !== "file:") history.pushState(null, "", link.href);
   });
 }
-updateStudioLinks(studio === BASE_STUDIO ? null : requestedStudio);
+studioSelector.addEventListener("change", () => {
+  selectTest(testNumber, studioSelector.value);
+  if (location.protocol !== "file:") history.replaceState(null, "", testUrl(testNumber, studioSelector.value));
+});
+window.addEventListener("popstate", readUrl);
+readUrl();
+
+function viewportWorld() {
+  const width = Math.max(1, canvas.clientWidth);
+  const height = Math.max(1, canvas.clientHeight);
+  const scale = Math.min(width / WORLD.width, height / WORLD.height);
+  return { width: width / scale, height: height / scale };
+}
+
+new ResizeObserver(() => {
+  const next = viewportWorld();
+  if (next.width !== simulation.world.width || next.height !== simulation.world.height) {
+    simulation.resize(next);
+  }
+}).observe(canvas);
+
+function showSettings(show) {
+  settingsPanel.hidden = !show;
+  settingsToggle.setAttribute("aria-expanded", String(show));
+}
+
+settingsToggle.addEventListener("click", () => showSettings(settingsPanel.hidden));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !settingsPanel.hidden) {
+    showSettings(false);
+    settingsToggle.focus();
+  }
+});
 
 function pointerPosition(event) {
   const bounds = canvas.getBoundingClientRect();
+  const { width, height } = simulation.world;
   return [
-    clamp((event.clientX - bounds.left) / bounds.width * WORLD.width, 0, WORLD.width),
-    clamp((event.clientY - bounds.top) / bounds.height * WORLD.height, 0, WORLD.height)
+    clamp((event.clientX - bounds.left) / bounds.width * width, 0, width),
+    clamp((event.clientY - bounds.top) / bounds.height * height, 0, height)
   ];
 }
 
@@ -69,7 +119,8 @@ document.querySelector("#reset").addEventListener("click", () => {
 for (const button of document.querySelectorAll("[data-color]")) {
   button.addEventListener("click", () => {
     const color = Number(button.dataset.color);
-    notice.textContent = simulation.addPigment(color, [28, 50, 72][color], 170)
+    const { width, height } = simulation.world;
+    notice.textContent = simulation.addPigment(color, width / 2 + [-22, 0, 22][color], height / 2 + 62)
       ? `${button.textContent.trim()} added.`
       : "Pigment limit reached. Reset for a fresh test.";
   });

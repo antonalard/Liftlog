@@ -15,14 +15,12 @@ function clamp(value, lower, upper) {
 }
 
 class SlimeSimulation {
-  constructor(material) {
+  constructor(material, world = WORLD) {
     this.material = material;
     this.particles = [];
     this.links = new Map();
     this.pointers = new Map();
-    this.columns = Math.ceil(WORLD.width / NEIGHBOR_RADIUS);
-    this.rows = Math.ceil(WORLD.height / NEIGHBOR_RADIUS);
-    this.head = new Int32Array(this.columns * this.rows);
+    this.resize(world);
     this.next = new Int32Array(MAX_PARTICLES);
     this.density = new Float32Array(MAX_PARTICLES);
     this.nearDensity = new Float32Array(MAX_PARTICLES);
@@ -32,13 +30,36 @@ class SlimeSimulation {
     this.reset();
   }
 
+  resize(world) {
+    const previous = this.world ?? world;
+    this.world = world;
+    this.columns = Math.ceil(world.width / NEIGHBOR_RADIUS);
+    this.rows = Math.ceil(world.height / NEIGHBOR_RADIUS);
+    this.head = new Int32Array(this.columns * this.rows);
+    this.pointers.clear();
+    const offsetX = (world.width - previous.width) * 0.5;
+    const offsetY = (world.height - previous.height) * 0.5;
+    for (const particle of this.particles) {
+      particle.x += offsetX;
+      particle.y += offsetY;
+      this.keepInside(particle);
+    }
+  }
+
+  setMaterial(material) {
+    this.material = material;
+    if (!material.spring) this.links.clear();
+  }
+
   reset() {
     this.particles.length = 0;
     this.links.clear();
     this.pointers.clear();
-    this.addPigment(0, 29, 70, 13);
-    this.addPigment(1, 69, 104, 13);
-    this.addPigment(2, 34, 144, 13);
+    const cx = this.world.width * 0.5;
+    const cy = this.world.height * 0.5;
+    this.addPigment(0, cx - 21, cy - 38, 13);
+    this.addPigment(1, cx + 19, cy - 4, 13);
+    this.addPigment(2, cx - 16, cy + 36, 13);
   }
 
   addPigment(color, x, y, radius = 7) {
@@ -118,8 +139,8 @@ class SlimeSimulation {
   }
 
   keepInside(particle) {
-    particle.x = clamp(particle.x, 3, WORLD.width - 3);
-    particle.y = clamp(particle.y, 3, WORLD.height - 3);
+    particle.x = clamp(particle.x, 3, this.world.width - 3);
+    particle.y = clamp(particle.y, 3, this.world.height - 3);
   }
 
   step() {

@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#11181f">
   <title>Don't Mix! | Slime tests</title>
-  <link rel="stylesheet" href="lab.css?v=2">
-  <script defer src="physics.js?v=1"></script>
+  <link rel="stylesheet" href="lab.css?v=dm007-layout">
+  <script defer src="physics.js?v=dm007-world"></script>
   <script defer src="studios.js?v=2"></script>
-  <script defer src="render.js?v=2"></script>
-  <script defer src="lab.js?v=2"></script>
+  <script defer src="render.js?v=dm007-render"></script>
+  <script defer src="lab.js?v=dm007-ui"></script>
 </head>
 <body>
   <main>
     <canvas aria-label="Red, yellow and blue slime. Drag a drop to stretch it and move it into another color."></canvas>
-    <header>
+    <button type="button" id="settings-toggle" aria-label="Test settings" aria-controls="settings-panel" aria-expanded="false"><span aria-hidden="true">⚙︎</span></button>
+    <section id="settings-panel" aria-label="Test settings" hidden>
       <nav aria-label="Slime tests">
         <a href="../" aria-label="Back to Don't Mix!">Back</a>
         <a href="?test=2" data-test="2">Test2</a>
@@ -34,19 +35,17 @@
         </select>
       </div>
       <p class="hint" id="hint">Drag the slime to stretch and mix it.</p>
-      <label id="studio-control" hidden>Lighting
-        <select id="studio" aria-label="Lighting setup"></select>
+      <label id="studio-control">Lighting
+        <select id="studio" aria-label="Lighting setup"><option value="">Original lighting</option></select>
       </label>
-    </header>
-    <p id="error" role="status" hidden></p>
-    <footer>
       <div aria-label="Add pigments" class="pigments">
         <button type="button" data-color="0"><span class="swatch red"></span>Red</button>
         <button type="button" data-color="1"><span class="swatch yellow"></span>Yellow</button>
         <button type="button" data-color="2"><span class="swatch blue"></span>Blue</button>
       </div>
       <p class="hint" id="notice" role="status">Tap a pigment to add more.</p>
-    </footer>
+    </section>
+    <p id="error" role="status" hidden></p>
   </main>
 </body>
 </html>

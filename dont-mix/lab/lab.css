@@ -1,13 +1,24 @@
 :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f5f8fc; background: #10161d; }
 * { box-sizing: border-box; }
 body { margin: 0; overflow: hidden; overscroll-behavior: none; }
-main { position: relative; margin-inline: auto; width: min(100vw, 46.3dvh); height: 100dvh; }
+main { position: relative; width: 100%; height: 100dvh; }
 canvas { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; background: #24313d; }
-header, footer { position: absolute; inset-inline: max(10px, env(safe-area-inset-left)); pointer-events: none; }
-header { top: max(10px, env(safe-area-inset-top)); }
-footer { bottom: max(10px, env(safe-area-inset-bottom)); text-align: center; }
+main { --settings-top: max(8px, env(safe-area-inset-top)); --settings-left: max(8px, env(safe-area-inset-left)); }
+#settings-toggle {
+  position: absolute; z-index: 2; top: var(--settings-top); left: var(--settings-left);
+  display: grid; place-items: center; width: 44px; height: 44px;
+  padding: 0; border-radius: 50%; font-size: 1.4rem; line-height: 1;
+}
+#settings-panel:not([hidden]) {
+  position: absolute; z-index: 1; top: calc(var(--settings-top) + 52px); left: var(--settings-left);
+  width: min(21rem, calc(100% - var(--settings-left) - max(8px, env(safe-area-inset-right))));
+  max-height: calc(100% - var(--settings-top) - 52px - max(8px, env(safe-area-inset-bottom)));
+  overflow: auto; overscroll-behavior: contain; padding: .6rem;
+  border: 1px solid #53677d; border-radius: .8rem; background: #101820f0;
+}
 nav, .pigments, .summary { display: flex; align-items: center; gap: .35rem; }
 .summary { justify-content: space-between; margin-block: .3rem; }
+.pigments { margin-top: .65rem; }
 .pigments > button, nav > a { flex: 1; text-align: center; }
 h1 { min-width: 0; margin: 0; font-size: clamp(.85rem, 3.8vw, 1.17rem); line-height: 1.15; }
 button, select, nav a {
@@ -32,11 +43,4 @@ nav a[aria-current] { background: #365270; border-color: #9dc9f4; }
 output, .hint { font-size: .75rem; color: #e2ebf5; font-variant-numeric: tabular-nums; }
 .hint { margin: .25rem 0 0; }
 #studio-control:not([hidden]) { display: flex; align-items: center; gap: .6rem; width: fit-content; margin-block-start: .35rem; padding-left: .5rem; border-radius: .6rem; background: #14202de8; font-size: .84rem; }
-.studio header { padding: .5rem; border-radius: .8rem; background: #101820e6; }
-.studio footer .hint { display: inline-block; padding: .2rem .55rem; border-radius: .35rem; background: #101820e6; }
 #error { position: absolute; inset: 40% 1rem auto; padding: 1rem; background: #162434; border: 1px solid #789; border-radius: .65rem; }
-@media (orientation: landscape) and (max-height: 520px) {
-  main { width: min(100vw, 22rem); }
-  header, footer { inset-inline: .5rem; }
-  #hint { display: none; }
-}
