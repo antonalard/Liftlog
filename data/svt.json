@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-06 17:38 CET",
+  "updated": "2026-12-06 23:59 CET",
   "items": [
+    {
+      "title": "Polisen: En person skjuten i Jordbro söder om Stockholm",
+      "link": "https://www.svt.se/nyheter/lokalt/stockholm/uppgifter-om-skjutning-soder-om-stockholm",
+      "image": ""
+    },
+    {
+      "title": "Därför har det varit förvirrat om budgeten",
+      "link": "https://www.svt.se/nyheter/inrikes/darfor-har-det-varit-forvirrat-om-budgeten",
+      "image": ""
+    },
     {
       "title": "Man ska ha tagit sig in hos Ebba Busch (KD) – greps",
       "link": "https://www.svt.se/nyheter/lokalt/uppsala/man-ska-ha-tagit-sig-in-hos-ebba-busch-greps",
@@ -29,16 +39,6 @@
     {
       "title": "Hunden Izak har hittats – efter åtta månader på rymmen",
       "link": "https://www.svt.se/nyheter/lokalt/vasternorrland/hunden-izak-har-hittats-efter-atta-manader-pa-rymmen",
-      "image": ""
-    },
-    {
-      "title": "Bybor om utbyggnaden av Storhogna: Kommunen blev fartblind",
-      "link": "https://www.svt.se/nyheter/lokalt/jamtland/bybor-om-utbyggnaden-av-storhogna-kommunen-blev-fartblind",
-      "image": ""
-    },
-    {
-      "title": "LRF varnar för minskad åkermark i Sverige: ”Det är oroväckande”",
-      "link": "https://www.svt.se/nyheter/lokalt/vastmanland/lrf-varnar-for-minskad-akermark-i-sverige-det-ar-orovackande",
       "image": ""
     }
   ]
