@@ -1,8 +1,13 @@
 {
-  "updated": "2026-12-06 23:59 CET",
+  "updated": "2026-12-07 04:59 CET",
   "items": [
     {
-      "title": "Polisen: En person skjuten i Jordbro söder om Stockholm",
+      "title": "Batterijätte stoppar produktion efter cyberattack",
+      "link": "https://www.svt.se/nyheter/utrikes/batterijatte-stoppar-produktion-efter-cyberattack",
+      "image": ""
+    },
+    {
+      "title": "Pojke skjuten till döds i Jordbro",
       "link": "https://www.svt.se/nyheter/lokalt/stockholm/uppgifter-om-skjutning-soder-om-stockholm",
       "image": ""
     },
@@ -34,11 +39,6 @@
     {
       "title": "Livsmedelsutmaningen: 4 400 fotbollsplaner åkermark har försvunnit",
       "link": "https://www.svt.se/nyheter/lokalt/vastmanland/livsmedelsutmaningen-4-400-fotbollsplaner-akermark-har-forsvunnit",
-      "image": ""
-    },
-    {
-      "title": "Hunden Izak har hittats – efter åtta månader på rymmen",
-      "link": "https://www.svt.se/nyheter/lokalt/vasternorrland/hunden-izak-har-hittats-efter-atta-manader-pa-rymmen",
       "image": ""
     }
   ]
