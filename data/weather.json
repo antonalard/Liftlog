@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-08 04:51 CET",
+  "updated": "2026-12-08 15:57 CET",
   "today": {
     "weekday": "tuesday",
-    "temp": 3,
+    "temp": 4,
     "meta": "clearsky night • Vind 2 m/s",
     "symbol_code": "clearsky_night"
   },
@@ -10,20 +10,20 @@
     {
       "weekday": "tue",
       "night": -2,
-      "day": 5,
+      "day": 4,
       "symbol_code": "clearsky_night"
     },
     {
       "weekday": "wed",
-      "night": -1,
-      "day": 2,
+      "night": -2,
+      "day": 3,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "thu",
       "night": 0,
-      "day": 4,
-      "symbol_code": "clearsky_day"
+      "day": 5,
+      "symbol_code": "clearsky_night"
     },
     {
       "weekday": "fri",
@@ -33,21 +33,21 @@
     },
     {
       "weekday": "sat",
-      "night": -4,
+      "night": -3,
       "day": -2,
-      "symbol_code": "clearsky_day"
+      "symbol_code": "partlycloudy_day"
     },
     {
       "weekday": "sun",
-      "night": -6,
+      "night": -4,
       "day": -2,
       "symbol_code": "partlycloudy_day"
     },
     {
       "weekday": "mon",
       "night": -3,
-      "day": -1,
-      "symbol_code": "partlycloudy_day"
+      "day": -2,
+      "symbol_code": "cloudy"
     }
   ]
 }
