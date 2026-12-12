@@ -1,9 +1,14 @@
 {
-  "updated": "2026-12-12 03:55 CET",
-  "community_day_title": "",
-  "community_day_image": "",
-  "community_day_link": "",
+  "updated": "2026-12-12 18:29 CET",
+  "community_day_title": "Pokémon GO December 2026 Community Day",
+  "community_day_image": "https://pokemongohub.net/wp-content/uploads/2026/11/unnamed.jpg",
+  "community_day_link": "https://pokemongohub.net/post/event/pokemon-go-december-2026-community-day/",
   "items": [
+    {
+      "title": "Pokémon GO December 2026 Community Day",
+      "date": "Sat, 12 Dec 2026",
+      "link": "https://pokemongohub.net/post/event/pokemon-go-december-2026-community-day/"
+    },
     {
       "title": "Minior Showers: Geminids (December 2026)",
       "date": "Fri, 11 Dec 2026",
@@ -48,11 +53,6 @@
       "title": "Pokémon GO Tour: Alola Kaohsiung 2027",
       "date": "Thu, 03 Dec 2026",
       "link": "https://pokemongohub.net/post/event/pokemon-go-tour-alola-kaohsiung-2027/"
-    },
-    {
-      "title": "Pokémon GO Tour: Alola Global 2027",
-      "date": "Thu, 03 Dec 2026",
-      "link": "https://pokemongohub.net/post/event/pokemon-go-tour-alola-global-2027/"
     }
   ]
 }
