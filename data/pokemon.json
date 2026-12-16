@@ -1,9 +1,19 @@
 {
-  "updated": "2026-12-15 08:47 CET",
-  "community_day_title": "Treecko Community Day Classic (January 2027)",
-  "community_day_image": "https://pokemongohub.net/wp-content/uploads/2026/12/treecko-community-day-classic.jpg",
-  "community_day_link": "https://pokemongohub.net/post/event/treecko-community-day-classic-january-2027/",
+  "updated": "2026-12-16 04:15 CET",
+  "community_day_title": "Charcadet Community Day (January 2027)",
+  "community_day_image": "https://pokemongohub.net/wp-content/uploads/2026/12/chharcadet-community-day.jpg",
+  "community_day_link": "https://pokemongohub.net/post/event/charcadet-community-day-january-2027/",
   "items": [
+    {
+      "title": "Winter Marathon: Warming Up",
+      "date": "Tue, 15 Dec 2026",
+      "link": "https://pokemongohub.net/post/event/winter-marathon-warming-up/"
+    },
+    {
+      "title": "Charcadet Community Day (January 2027)",
+      "date": "Tue, 15 Dec 2026",
+      "link": "https://pokemongohub.net/post/event/charcadet-community-day-january-2027/"
+    },
     {
       "title": "Pokémon GO January 2027 Events",
       "date": "Mon, 14 Dec 2026",
@@ -43,16 +53,6 @@
       "title": "Pokémon GO December 2026 Events",
       "date": "Sat, 05 Dec 2026",
       "link": "https://pokemongohub.net/post/event/pokemon-go-december-2026-events/"
-    },
-    {
-      "title": "Gigantamax Inteleon Max Battle Day",
-      "date": "Fri, 04 Dec 2026",
-      "link": "https://pokemongohub.net/post/event/gigantamax-inteleon-max-battle-day-december-2026/"
-    },
-    {
-      "title": "Pokémon GO Summer Splash 2026",
-      "date": "Fri, 04 Dec 2026",
-      "link": "https://pokemongohub.net/post/event/pokemon-go-summer-splash-2026/"
     }
   ]
 }
