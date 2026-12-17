@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-17 09:58 CET",
+  "updated": "2026-12-17 16:34 CET",
   "today": {
     "weekday": "thursday",
     "temp": 5,
-    "meta": "lightrain • Vind 2 m/s",
-    "symbol_code": "lightrain"
+    "meta": "cloudy • Vind 1 m/s",
+    "symbol_code": "cloudy"
   },
   "week": [
     {
