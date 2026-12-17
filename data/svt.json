@@ -1,6 +1,11 @@
 {
-  "updated": "2026-12-17 21:04 CET",
+  "updated": "2026-12-18 00:42 CET",
   "items": [
+    {
+      "title": "Expertens hyllning: ”Säsongens vackraste”",
+      "link": "https://www.svt.se/sport/ishockey/expertens-hyllning-sasongens-vackraste",
+      "image": ""
+    },
     {
       "title": "Man skadad av vasst tillhygge i Västervik",
       "link": "https://www.svt.se/nyheter/lokalt/smaland/man-skadad-av-vasst-tillhygge-i-vastervik",
@@ -34,11 +39,6 @@
     {
       "title": "Ryska svaret mot Europa: ”Förrädiskt”",
       "link": "https://www.svt.se/sport/artikel/ryska-svaret-mot-europa-forradiskt",
-      "image": ""
-    },
-    {
-      "title": "14-åring kan få fängelse efter förskolebrand i Gnesta",
-      "link": "https://www.svt.se/nyheter/lokalt/sormland/14-aring-kan-fa-fangelse-efter-forskolebrand-i-gnesta",
       "image": ""
     }
   ]
