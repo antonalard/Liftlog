@@ -1,18 +1,12 @@
 {
-  "updated": "2026-12-18 00:42 CET",
+  "updated": "2026-12-18 03:51 CET",
   "today": {
     "weekday": "friday",
-    "temp": 4,
+    "temp": 5,
     "meta": "fog • Vind 2 m/s",
     "symbol_code": "fog"
   },
   "week": [
-    {
-      "weekday": "thu",
-      "night": 4,
-      "day": 4,
-      "symbol_code": "fog"
-    },
     {
       "weekday": "fri",
       "night": 4,
@@ -47,6 +41,12 @@
       "weekday": "wed",
       "night": 3,
       "day": 4,
+      "symbol_code": "cloudy"
+    },
+    {
+      "weekday": "thu",
+      "night": 4,
+      "day": 6,
       "symbol_code": "cloudy"
     }
   ]

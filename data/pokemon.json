@@ -1,9 +1,14 @@
 {
-  "updated": "2026-12-18 00:42 CET",
+  "updated": "2026-12-18 03:51 CET",
   "community_day_title": "Charcadet Community Day (January 2027)",
   "community_day_image": "https://pokemongohub.net/wp-content/uploads/2026/12/chharcadet-community-day.jpg",
   "community_day_link": "https://pokemongohub.net/post/event/charcadet-community-day-january-2027/",
   "items": [
+    {
+      "title": "Gigantamax Inteleon Special Max Battle Event",
+      "date": "Fri, 18 Dec 2026",
+      "link": "https://pokemongohub.net/post/event/gigantamax-inteleon-special-max-battle-event/"
+    },
     {
       "title": "Super Mega Froslass Raid Day",
       "date": "Thu, 17 Dec 2026",
@@ -48,11 +53,6 @@
       "title": "Pokémon Fossil Museum in Gwangju (Korea Exclusive Event)",
       "date": "Fri, 11 Dec 2026",
       "link": "https://pokemongohub.net/post/event/pokemon-fossil-museum-in-gwangju-korea-exclusive-event/"
-    },
-    {
-      "title": "Pokémon GO New Year’s 2027 Event Guide",
-      "date": "Mon, 07 Dec 2026",
-      "link": "https://pokemongohub.net/post/event/new-years-2027/"
     }
   ]
 }
