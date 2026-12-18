@@ -1,9 +1,19 @@
 {
-  "updated": "2026-12-18 20:55 CET",
+  "updated": "2026-12-19 00:11 CET",
   "community_day_title": "Charcadet Community Day (January 2027)",
   "community_day_image": "https://pokemongohub.net/wp-content/uploads/2026/12/chharcadet-community-day.jpg",
   "community_day_link": "https://pokemongohub.net/post/event/charcadet-community-day-january-2027/",
   "items": [
+    {
+      "title": "Clone Special Raid Day 2026 (Armored Mewtwo from 2 to 5 PM)",
+      "date": "Fri, 18 Dec 2026",
+      "link": "https://pokemongohub.net/post/event/clone-special-raid-day-2026/"
+    },
+    {
+      "title": "Gone Fishing Event: Wishiwashi and Shiny Tatsugiri Debut!",
+      "date": "Fri, 18 Dec 2026",
+      "link": "https://pokemongohub.net/post/event/gone-fishing-january-2027/"
+    },
     {
       "title": "Gigantamax Inteleon Special Max Battle Event (GMT+8 to GMT+14 Only)",
       "date": "Fri, 18 Dec 2026",
@@ -43,16 +53,6 @@
       "title": "Pokémon GO December 2026 Community Day",
       "date": "Sat, 12 Dec 2026",
       "link": "https://pokemongohub.net/post/event/pokemon-go-december-2026-community-day/"
-    },
-    {
-      "title": "Minior Showers: Geminids (December 2026)",
-      "date": "Fri, 11 Dec 2026",
-      "link": "https://pokemongohub.net/post/event/minior-showers-geminids-december-2026/"
-    },
-    {
-      "title": "Pokémon Fossil Museum in Gwangju (Korea Exclusive Event)",
-      "date": "Fri, 11 Dec 2026",
-      "link": "https://pokemongohub.net/post/event/pokemon-fossil-museum-in-gwangju-korea-exclusive-event/"
     }
   ]
 }

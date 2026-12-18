@@ -1,52 +1,52 @@
 {
-  "updated": "2026-12-18 20:54 CET",
+  "updated": "2026-12-19 00:11 CET",
   "today": {
-    "weekday": "friday",
-    "temp": 5,
-    "meta": "lightrain • Vind 6 m/s",
-    "symbol_code": "lightrain"
+    "weekday": "saturday",
+    "temp": 6,
+    "meta": "cloudy • Vind 5 m/s",
+    "symbol_code": "cloudy"
   },
   "week": [
     {
       "weekday": "fri",
-      "night": 5,
-      "day": 5,
-      "symbol_code": "lightrain"
+      "night": 6,
+      "day": 6,
+      "symbol_code": "cloudy"
     },
     {
       "weekday": "sat",
       "night": 4,
-      "day": 5,
+      "day": 6,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "sun",
-      "night": 3,
+      "night": 4,
       "day": 4,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "mon",
-      "night": 3,
+      "night": 4,
       "day": 5,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "tue",
       "night": 4,
-      "day": 4,
+      "day": 5,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "wed",
       "night": 4,
-      "day": 4,
+      "day": 5,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "thu",
-      "night": 4,
-      "day": 5,
+      "night": 5,
+      "day": 6,
       "symbol_code": "cloudy"
     }
   ]

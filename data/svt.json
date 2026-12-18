@@ -1,6 +1,11 @@
 {
-  "updated": "2026-12-18 20:55 CET",
+  "updated": "2026-12-19 00:11 CET",
   "items": [
+    {
+      "title": "Luigi Mangione döms för mord på vd i New York",
+      "link": "https://www.svt.se/nyheter/utrikes/luigi-mangione-doms-for-mordet-pa-vd-i-new-york",
+      "image": ""
+    },
     {
       "title": "Marcus vann udda maratonutmaningen – inne på Ikea",
       "link": "https://www.svt.se/nyheter/lokalt/vast/marcus-vann-udda-maratonutmaningen-inne-pa-ikea",
@@ -34,11 +39,6 @@
     {
       "title": "Larmet från akuten på Sös: ”Vi kan inte springa längre”",
       "link": "https://www.svt.se/nyheter/lokalt/stockholm/larmet-fran-akuten-pa-sos-vi-kan-inte-springa-langre",
-      "image": ""
-    },
-    {
-      "title": "Tidigare C-ledaren Annie Lööf opererad för bröstcancer",
-      "link": "https://www.svt.se/nyheter/inrikes/tidigare-c-ledaren-annie-loof-opererad-for-brostcancer",
       "image": ""
     }
   ]
