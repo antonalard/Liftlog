@@ -1,6 +1,11 @@
 {
-  "updated": "2026-12-19 15:24 CET",
+  "updated": "2026-12-19 19:38 CET",
   "items": [
+    {
+      "title": "Fullt utvecklad lägenhetsbrand i centrala Halmstad",
+      "link": "https://www.svt.se/nyheter/lokalt/halland/fullt-utvecklad-lagenhetsbrand-i-centrala-halmstad",
+      "image": ""
+    },
     {
       "title": "Stigande dödstal efter haveri nära Lampedusa",
       "link": "https://www.svt.se/nyheter/utrikes/stigande-dodstal-efter-haveri-nara-lampedusa",
@@ -17,7 +22,7 @@
       "image": ""
     },
     {
-      "title": "Tonåring släppts fri – begärdes häktad efter skjutning i Sätra",
+      "title": "Tonåring frisläppt – begärdes häktad efter skjutning i Sätra",
       "link": "https://www.svt.se/nyheter/lokalt/gavleborg/ytterligare-en-tonaring-begars-haktad-efter-skjutning-i-satra",
       "image": ""
     },
@@ -34,11 +39,6 @@
     {
       "title": "Här gör målvakten Maxime Dupé säsongens (?) märkligaste  självmål",
       "link": "https://www.svt.se/sport/fotboll/har-gor-malvakten-maxime-dupe-sasongens-markligaste-sjalvmal",
-      "image": ""
-    },
-    {
-      "title": "Jesper Bratt om munskadan: ”Soppor och smoothies”",
-      "link": "https://www.svt.se/sport/ishockey/jesper-bratt-om-munskadan-soppor-och-smoothies",
       "image": ""
     }
   ]
