@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 09:11 CET",
+  "updated": "2026-12-19 15:24 CET",
   "today": {
     "weekday": "saturday",
     "temp": 6,
@@ -16,25 +16,25 @@
     {
       "weekday": "sun",
       "night": 3,
-      "day": 4,
+      "day": 5,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "mon",
       "night": 3,
-      "day": 5,
+      "day": 4,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "tue",
       "night": 4,
-      "day": 5,
+      "day": 4,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "wed",
       "night": 4,
-      "day": 5,
+      "day": 4,
       "symbol_code": "cloudy"
     },
     {
@@ -45,8 +45,8 @@
     },
     {
       "weekday": "fri",
-      "night": 1,
-      "day": 4,
+      "night": 5,
+      "day": 7,
       "symbol_code": "cloudy"
     }
   ]
