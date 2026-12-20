@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 16:55 CET",
+  "updated": "2026-12-20 20:39 CET",
   "today": {
     "weekday": "sunday",
     "temp": 4,
@@ -21,13 +21,13 @@
     },
     {
       "weekday": "tue",
-      "night": 3,
+      "night": 4,
       "day": 4,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "wed",
-      "night": 3,
+      "night": 4,
       "day": 4,
       "symbol_code": "cloudy"
     },
