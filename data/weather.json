@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-21 02:38 CET",
+  "updated": "2026-12-21 08:58 CET",
   "today": {
     "weekday": "monday",
     "temp": 3,
-    "meta": "fog • Vind 1 m/s",
-    "symbol_code": "fog"
+    "meta": "cloudy • Vind 1 m/s",
+    "symbol_code": "cloudy"
   },
   "week": [
     {
