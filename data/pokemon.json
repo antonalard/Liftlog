@@ -1,9 +1,14 @@
 {
-  "updated": "2026-12-21 18:30 CET",
+  "updated": "2026-12-22 00:51 CET",
   "community_day_title": "Charcadet Community Day (January 2027)",
   "community_day_image": "https://pokemongohub.net/wp-content/uploads/2026/12/chharcadet-community-day.jpg",
   "community_day_link": "https://pokemongohub.net/post/event/charcadet-community-day-january-2027/",
   "items": [
+    {
+      "title": "Pokémon GO Winter Holiday 2026 Event Guide",
+      "date": "Mon, 21 Dec 2026",
+      "link": "https://pokemongohub.net/post/event/pokemon-go-winter-holiday-2026/"
+    },
     {
       "title": "This Week in Pokémon GO: December 21–27, 2026",
       "date": "Sun, 20 Dec 2026",
@@ -48,11 +53,6 @@
       "title": "Treecko Community Day Classic (January 2027)",
       "date": "Mon, 14 Dec 2026",
       "link": "https://pokemongohub.net/post/event/treecko-community-day-classic-january-2027/"
-    },
-    {
-      "title": "This Week in Pokémon GO: December 14–20, 2026 (Armored Mewtwo and Clone Pokémon Return!)",
-      "date": "Sun, 13 Dec 2026",
-      "link": "https://pokemongohub.net/post/news/this-week-in-pokemon-go-december-14-20-2026-armored-mewtwo-and-clone-pokemon-return/"
     }
   ]
 }
