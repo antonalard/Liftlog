@@ -1,6 +1,11 @@
 {
-  "updated": "2026-12-23 00:54 CET",
+  "updated": "2026-12-23 04:45 CET",
   "items": [
+    {
+      "title": "Filmlegendaren Clint Eastwood död – blev 96 år",
+      "link": "https://www.svt.se/nyheter/utrikes/clint-eastwood-dod",
+      "image": ""
+    },
     {
       "title": "30-tal arbetare fast i gruva",
       "link": "https://www.svt.se/nyheter/utrikes/30-tal-arbetare-fast-i-gruva",
@@ -34,11 +39,6 @@
     {
       "title": "Gadi Eisenkot möter Donald Trump för första gången",
       "link": "https://www.svt.se/nyheter/utrikes/gadi-eisenkot-moter-donald-trump-for-forsta-gangen",
-      "image": ""
-    },
-    {
-      "title": "Flera unga män gripna i vågen av kryptorån",
-      "link": "https://www.svt.se/nyheter/inrikes/flera-unga-man-gripna-i-vagen-av-kryptoran",
       "image": ""
     }
   ]
