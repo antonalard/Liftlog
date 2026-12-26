@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-26 01:46 CET",
+  "updated": "2026-12-26 07:49 CET",
   "items": [
+    {
+      "title": "180 skadade om dagen – här halkar flest i Sverige",
+      "link": "https://www.svt.se/nyheter/lokalt/norrbotten/180-skadade-om-dagen-har-halkar-flest-i-sverige",
+      "image": ""
+    },
+    {
+      "title": "Filmredaktören listar – årets elva bästa filmer",
+      "link": "https://www.svt.se/kultur/filmredaktoren-listar-arets-elva-basta-filmer",
+      "image": ""
+    },
+    {
+      "title": "Kolmårdens djurpark vill väcka liv i pausad viltrehabilitering",
+      "link": "https://www.svt.se/nyheter/lokalt/ost/kolmardens-djurpark-vill-vacka-liv-i-pausad-viltrehabilitering",
+      "image": ""
+    },
     {
       "title": "Gisslandrama på rättspsyk i Nederländerna",
       "link": "https://www.svt.se/nyheter/utrikes/gisslandrama-pa-rattspsyk-i-nederlanderna",
@@ -24,21 +39,6 @@
     {
       "title": "En person misstänkt för hets mot folkgrupp i centrala Stockholm",
       "link": "https://www.svt.se/nyheter/lokalt/stockholm/en-person-gripen-for-hets-mot-folkgrupp",
-      "image": ""
-    },
-    {
-      "title": "Love Härenstam om straffläggningen i JVM mot Finland: ”Jag tittade ner i isen och hörde alla jubla”",
-      "link": "https://www.svt.se/sport/ishockey/love-harenstam-om-strafflaggningen-i-jvm-mot-finland-jag-tittade-ner-i-isen-och-horde-alla-jubla",
-      "image": ""
-    },
-    {
-      "title": "Experterna om nedskjutna ryska roboten: ”Väldigt allvarligt”",
-      "link": "https://www.svt.se/nyheter/utrikes/experterna-om-nedskjutna-ryska-roboten-valdigt-allvarligt",
-      "image": ""
-    },
-    {
-      "title": "Experterna om sina starkaste OS-minnen: ”Det som jag tyvärr kommer ihåg”",
-      "link": "https://www.svt.se/sport/alpint/experterna-om-sina-starkaste-os-minnen-det-som-jag-tyvarr-kommer-ihag",
       "image": ""
     }
   ]
