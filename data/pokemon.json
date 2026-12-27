@@ -1,9 +1,14 @@
 {
-  "updated": "2026-12-27 02:43 CET",
-  "community_day_title": "Charcadet Community Day (January 2027)",
-  "community_day_image": "https://pokemongohub.net/wp-content/uploads/2026/12/chharcadet-community-day.jpg",
-  "community_day_link": "https://pokemongohub.net/post/event/charcadet-community-day-january-2027/",
+  "updated": "2026-12-27 08:53 CET",
+  "community_day_title": "",
+  "community_day_image": "",
+  "community_day_link": "",
   "items": [
+    {
+      "title": "This Week in Pokémon GO: 28 December – 3 January, 2027",
+      "date": "Sun, 27 Dec 2026",
+      "link": "https://pokemongohub.net/post/news/this-week-in-pokemon-go-28-december-3-january-2027/"
+    },
     {
       "title": "Pokémon GO Chingling Hatch Day (December 2026)",
       "date": "Sat, 26 Dec 2026",
@@ -48,11 +53,6 @@
       "title": "Winter Marathon: Warming Up",
       "date": "Tue, 15 Dec 2026",
       "link": "https://pokemongohub.net/post/event/winter-marathon-warming-up/"
-    },
-    {
-      "title": "Charcadet Community Day (January 2027)",
-      "date": "Tue, 15 Dec 2026",
-      "link": "https://pokemongohub.net/post/event/charcadet-community-day-january-2027/"
     }
   ]
 }
