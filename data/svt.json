@@ -1,6 +1,11 @@
 {
-  "updated": "2026-12-31 23:21 CET",
+  "updated": "2027-01-01 03:56 CET",
   "items": [
+    {
+      "title": "Här ringdes 2027 in",
+      "link": "https://www.svt.se/nyheter/inrikes/har-ringdes-2027-in",
+      "image": ""
+    },
     {
       "title": "Kvinna knivhuggen i Upplands Väsby",
       "link": "https://www.svt.se/nyheter/lokalt/stockholm/kvinna-knivhuggen-i-upplands-vasby",
@@ -34,11 +39,6 @@
     {
       "title": "Nytt forskningsprojekt: Kan AI hjälpa dig med nyårslöftet?",
       "link": "https://www.svt.se/nyheter/inrikes/nytt-forskningsprojekt-kan-ai-hjalpa-dig-med-nyarsloftet",
-      "image": ""
-    },
-    {
-      "title": "Misstänkt mord i Övertorneå – man i 35-årsåldern anhållen",
-      "link": "https://www.svt.se/nyheter/lokalt/norrbotten/misstankt-mord-i-overtornea",
       "image": ""
     }
   ]
