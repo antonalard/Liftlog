@@ -1,10 +1,10 @@
 {
-  "updated": "2027-01-02 04:48 CET",
+  "updated": "2027-01-02 11:55 CET",
   "today": {
     "weekday": "saturday",
     "temp": 1,
-    "meta": "partlycloudy night • Vind 2 m/s",
-    "symbol_code": "partlycloudy_night"
+    "meta": "cloudy • Vind 1 m/s",
+    "symbol_code": "cloudy"
   },
   "week": [
     {
@@ -15,38 +15,38 @@
     },
     {
       "weekday": "sun",
-      "night": -1,
+      "night": 0,
       "day": 1,
       "symbol_code": "partlycloudy_day"
     },
     {
       "weekday": "mon",
-      "night": 0,
+      "night": -1,
       "day": 2,
-      "symbol_code": "cloudy"
+      "symbol_code": "partlycloudy_day"
     },
     {
       "weekday": "tue",
-      "night": 0,
+      "night": -1,
       "day": 1,
       "symbol_code": "cloudy"
     },
     {
       "weekday": "wed",
-      "night": 0,
-      "day": 2,
+      "night": 1,
+      "day": 4,
       "symbol_code": "sleet"
     },
     {
       "weekday": "thu",
-      "night": 3,
+      "night": 4,
       "day": 4,
-      "symbol_code": "cloudy"
+      "symbol_code": "rain"
     },
     {
       "weekday": "fri",
       "night": 2,
-      "day": 2,
+      "day": 4,
       "symbol_code": "cloudy"
     }
   ]
